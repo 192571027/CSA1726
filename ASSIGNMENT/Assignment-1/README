@@ -1,1 +1,188 @@
+ASSIGNMENT 1 – CO1
+ARTIFICIAL INTELLIGENCE – CSA17
+CO1: Foundation and history of AI, intelligent agents (agents and environments, rationality, nature of
+environments, structure of agents), problem-solving agents, problem formulation, searching for
+solutions, uninformed search strategies and search with partial information.
+Assignment Title: Design, Analyse and Validate an Efficient Search Strategy for a Hospital Medicine-
+Delivery Robot (Total Marks – 50)
+Duration: 1 Week
+Scenario — Hospital Medicine-Delivery Robot
+A multi-block hospital uses an autonomous robot to carry medicines from the central pharmacy to
+wards. The building is modelled as a graph of locations (junctions, corridors, lifts, ward doors). The
+robot may move between connected locations and every move has a travel-time cost.
+As new wings are added, the state space of the robot may grow:
+1,000 → 10,000 → 100,000 → 1,000,000+ states
+You are required to investigate, design and compare uninformed search strategies by which the robot
+finds a route from the pharmacy to a requested ward as the hospital grows.
+Your solution must remain practical for both small and very large state spaces. Any preprocessing (for
+example, building adjacency lists or a duplicate-detection structure) must be included in your efficiency
+analysis.
+Design Challenge (Day 4): The robot’s localisation sensor now fails intermittently, so the robot no
+longer knows exactly where it is. Re-evaluate your original design and decide whether it should be
+retained, modified or redesigned.
+TASK 1 – Design the Agent and the Search Algorithms (5 Marks)
+Before designing algorithms, define the agent and the problem:
+• Specify the PEAS description of the robot and classify its environment (observable,
+deterministic, episodic/sequential, static/dynamic, discrete/continuous, single/multi-agent),
+justifying each choice
+• State which view of AI (acting rationally, thinking rationally, acting humanly, thinking humanly)
+the robot follows and why it is a rational problem-solving agent. Relate the problem type briefly
+to the early history of AI problem solving
+• Formulate the problem: states, initial state, actions, transition model, goal test, path cost
+Then design and propose at least three meaningfully different uninformed search strategies for finding
+a route. Iterative and recursive implementations of the same underlying strategy will not be considered
+two different approaches.
+Your proposed approaches must include:
+• At least one iterative approach (queue- or stack-based)
+• At least one recursive approach
+• A clear explanation of the basic idea behind each approach
 
+• Pseudocode or an appropriate flowchart for each approach
+• A brief justification for selecting each approach for investigation
+• Any preprocessing required, such as adjacency-list construction or an explored set
+You are expected to select the approaches independently. The appropriateness and diversity of the
+selected strategies are part of the assessment.
+Evidence Expected: PEAS and environment classification, complete problem formulation, three distinct
+strategies with pseudocode/flowcharts, preprocessing requirements and justification for each.
+TASK 2 – Identify the Basic Operation (2 Marks)
+For each proposed algorithm, identify the basic operation that predominantly determines its execution
+time.
+Discuss:
+• What the basic operation is (for example, node expansion, successor generation, goal test or
+frontier insertion)
+• Where it occurs in the algorithm
+• Why it is appropriate for efficiency analysis
+• How the number of times it executes may change as the state-space size increases
+Do not simply name an operation. Relate it to the behaviour of the algorithm.
+Evidence Expected: Correct identification and justification of the basic operation for each algorithm.
+TASK 3 – Derive the Time- and Space-Complexity Functions Mathematically (6 Marks)
+Derive the time and space complexity for each proposed approach using mathematical analysis.
+Discuss:
+• The input size (branching factor b, shallowest-goal depth d, maximum depth m, optimal cost C*,
+minimum step cost ε)
+• The number of times the basic operation executes, derived by summing the nodes at each level
+• The mathematical expression for time and for memory (frontier size)
+• Any preprocessing cost involved
+• The overall cost when preprocessing and searching are considered together
+You must show the mathematical reasoning. Merely stating that an algorithm is O(b^d) will not receive
+full credit.
+Evidence Expected: A clear derivation of time and space functions for each approach, including
+operation counts and preprocessing costs.
+TASK 4 – Analyse Best, Average and Worst-Case Behaviour (4 Marks)
+Analyse each algorithm under different input conditions.
+Discuss, wherever applicable:
+• What input condition produces the best case (for example, the goal lies on the first branch
+explored)
+• What condition produces the average case
+• What condition produces the worst case (for example, goal at maximum depth, goal
+unreachable, cheap-edge detours)
+
+• How the number of nodes generated changes in each case, and why
+Do not simply provide a table of complexity values. Explain the conditions that lead to each case.
+Evidence Expected: A justified best-, average- and worst-case analysis supported by mathematical
+reasoning.
+TASK 5 – Perform Asymptotic Analysis (3 Marks)
+Express and compare the growth behaviour of the algorithms using O, Ω and/or Θ.
+Discuss:
+• How each algorithm behaves as the state space becomes very large
+• How the growth rates of the approaches differ in time and in memory
+• What the growth means when the hospital grows from 1,000 to 1,000,000+ states, for example,
+whether memory or time becomes the limiting factor first
+Interpret the behaviour in the context of the hospital robot rather than merely stating the notation.
+Evidence Expected: Correct asymptotic representation and a meaningful comparison of growth
+behaviour.
+TASK 6 – Formulate the Recurrence Relation (3 Marks)
+For the recursive approach, formulate a recurrence relation directly from the behaviour of your
+algorithm.
+Identify clearly:
+• The size of the original problem (depth limit or remaining depth)
+• The size of the recursive subproblem
+• The number of recursive calls (related to the branching factor)
+• The work performed outside the recursive calls
+• The base case
+• How these components lead to the recurrence
+The recurrence must be derived from your algorithm, not copied from a textbook.
+Evidence Expected: A correct recurrence with clear identification of its components and base case.
+TASK 7 – Solve the Recurrence Relation (4 Marks)
+Solve the recurrence from Task 6 using an appropriate analytical method (substitution, iteration,
+recursion tree or another method).
+Discuss:
+• Why the selected method is applicable
+• The steps involved in solving the recurrence
+• The resulting complexity
+• What the result indicates about the recursive algorithm as depth or branching factor increases
+• How the result extends to iterative deepening, where the recursive search is repeated for
+increasing limits
+Show the analytical process, not only the final result.
+Evidence Expected: A complete solution with justification of the method and interpretation of the
+
+result.
+TASK 8 – Implement and Test the Algorithms (4 Marks)
+Implement all proposed algorithms in Python and test them experimentally.
+Use generated hospital graphs of approximately:
+1,000 → 10,000 → 100,000 → 1,000,000 states
+Ensure that:
+• All algorithms return correct routes
+• The same or equivalent graphs and start/goal pairs are used for comparison
+• Testing conditions are consistent and the random seeds are reported
+• Test cases include a reachable goal, an unreachable goal and a start equal to the goal
+• The implementation corresponds to the algorithms analysed in Tasks 1–7
+The purpose of implementation is to generate evidence for validating your theoretical analysis.
+Evidence Expected: Working code, test inputs, expected behaviour and actual outputs, with a
+reproducible testing procedure.
+TASK 9 – Record Experimental Performance (3 Marks)
+Collect and present performance data for each algorithm across the different state-space sizes.
+Record, with code and outputs as proof:
+• Nodes generated and nodes expanded
+• Maximum frontier size (memory proxy)
+• Solution depth and path cost, and whether the path is optimal
+• Execution time (averaged over at least 5 runs)
+Present the results using tables and graphs (use a log scale where appropriate) so that approaches can
+be compared easily.
+Evidence Expected: Systematically collected experimental data with clear tables and graphs.
+TASK 10 – Compare Theory with Experimental Behaviour (4 Marks)
+Compare your theoretical analysis with the experimental results.
+Discuss:
+• Whether the observed growth of nodes generated and of frontier size agrees with the
+theoretical complexity
+• Which algorithm scales better as the state space increases
+• Any differences between theory and observation, and the possible reasons (graph structure,
+duplicates, tie-breaking, language overhead)
+Interpret the results rather than simply reproducing tables or graphs.
+Evidence Expected: A reasoned comparison between theoretical and observed performance.
+TASK 11 – Recommend and Defend the Final Design (4 Marks)
+Based on your mathematical analysis and experimental findings, recommend the most appropriate
+search strategy for the hospital robot.
+
+Discuss:
+• Which approach you recommend and why it is more appropriate than the alternatives
+• Its theoretical efficiency and experimentally observed performance
+• Any preprocessing cost, trade-offs or limitations
+• Whether it remains practical as the hospital grows
+Your recommendation must be based on your own evidence. Simply choosing the algorithm with the
+lowest Big-O complexity is not sufficient.
+Evidence Expected: A technically justified recommendation supported by analysis and experiment.
+
+DAY-4 DESIGN CHALLENGE
+TASK 12 – Re-evaluate and Adapt the Design (8 Marks)
+Changed Requirement
+After a power restart or sensor fault, the robot no longer knows exactly where it is. It knows only that it
+is at one of k possible junctions. It must still reach the pharmacy docking station, whichever junction it is
+actually at.
+Re-evaluate your original design. You may RETAIN → MODIFY → or REDESIGN your original solution.
+A. Impact Analysis – 2 Marks
+• What has changed from the original problem and which original assumptions (fully observable,
+known start state) are affected?
+• Why does the robot’s knowledge now form part of the state?
+B. Evaluation of the Original Design – 2 Marks
+• Can your original algorithm still be applied? What does a “state” become?
+• How large can the new search space be for k possible locations, and is the original design
+acceptable?
+C. Adaptation or Redesign – 2 Marks
+• Describe the revised strategy (for example, search over belief states, or search with local
+sensing and a conditional plan), what has changed and the effect on complexity
+• If you retain the original solution, give sufficient technical justification
+D. Evidence-Based Defence – 2 Marks
+• Defend your decision using mathematical analysis and a small experiment (belief states
+generated and plan length for k = 2, 4, 8, with and without a local sensor), with code and output
+as proof
